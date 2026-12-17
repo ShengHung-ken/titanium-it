@@ -1,14 +1,21 @@
-import type { Metadata } from "next";
 import ThemeWall from "../theme-wall";
 import { GAME_CATEGORIES } from "@/lib/games";
+import { gamePageMetadata, gameStructuredData } from "@/lib/game-seo";
 
-export const metadata: Metadata = {
-  title: "拼圖解謎｜The Lost Truth 遺失的真相",
-  description:
-    "拼好照片，找回消失的信。五種類型、共三十關拼圖解謎，每關 3 道觀察推理題，手機電腦都能玩。",
-  alternates: { canonical: "/games/jigsaw" },
-};
+const category = GAME_CATEGORIES.jigsaw;
+
+export const metadata = gamePageMetadata(category);
 
 export default function JigsawGamesPage() {
-  return <ThemeWall category={GAME_CATEGORIES.jigsaw} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(gameStructuredData(category)),
+        }}
+      />
+      <ThemeWall category={category} />
+    </>
+  );
 }

@@ -224,6 +224,72 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
         </div>
       </section>
 
+      <section className="border-t border-white/10">
+        <div className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
+          <h2 className="text-2xl font-black tracking-wide">
+            {category.seoIntroTitle}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+            {category.seoIntro}
+          </p>
+          <h2 className="mt-10 text-2xl font-black tracking-wide">常見問題</h2>
+          <div className="mt-5 space-y-3">
+            {category.faqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4"
+              >
+                <summary className="cursor-pointer font-bold text-slate-100">
+                  {faq.question}
+                </summary>
+                <p className="mt-2 text-sm leading-7 text-slate-300">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-8 text-sm leading-7 text-slate-400">
+            {category.id === "escape" ? (
+              <>
+                喜歡慢慢拼圖推理，也可以玩免費
+                <Link
+                  href="/games/jigsaw/"
+                  className="font-semibold text-blue-300 underline-offset-4 hover:underline"
+                >
+                  拼圖解謎《The Lost Truth》
+                </Link>
+                ；電腦維修、升級需求，歡迎回
+                <Link
+                  href="/"
+                  className="font-semibold text-blue-300 underline-offset-4 hover:underline"
+                >
+                  鈦鼎資訊桃園電腦維修
+                </Link>
+                首頁洽詢。
+              </>
+            ) : (
+              <>
+                想挑戰沉浸式密室，也可以玩免費
+                <Link
+                  href="/games/escape/"
+                  className="font-semibold text-blue-300 underline-offset-4 hover:underline"
+                >
+                  線上密室逃脫《霧鐘古堡》
+                </Link>
+                ；電腦維修、升級需求，歡迎回
+                <Link
+                  href="/"
+                  className="font-semibold text-blue-300 underline-offset-4 hover:underline"
+                >
+                  鈦鼎資訊桃園電腦維修
+                </Link>
+                首頁洽詢。
+              </>
+            )}
+          </p>
+        </div>
+      </section>
+
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
         <p>© 2026 李李昇鴻／鈦鼎資訊 Titanium IT</p>
         <p className="mt-2 text-xs">

@@ -771,6 +771,75 @@ export default function HomePage() {
       </section>
 
       <section
+        id="games"
+        className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20"
+      >
+        <div className="mb-10">
+          <p className="text-sm font-bold tracking-widest text-blue-400">
+            FREE ONLINE GAMES
+          </p>
+          <h2 className="mt-2 text-4xl font-black">
+            免費線上解謎遊戲
+          </h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+            鈦鼎資訊自製的免費線上解謎遊戲，手機、電腦瀏覽器點開即玩，免下載、免註冊。喜歡密室逃脫與拼圖推理的朋友，歡迎直接開始。
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          <a
+            href="/games/escape/"
+            className="glass-panel group overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-blue-400/40"
+          >
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src="/games/hero-arch.jpg"
+                alt="迷霧之門線上密室逃脫《霧鐘古堡》"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-black">
+                線上密室逃脫《霧鐘古堡》
+              </h3>
+              <p className="mt-3 leading-7 text-slate-400">
+                《迷霧之門》第一人稱 3D 線上解謎：暴風雨夜走進古堡，解開 11 道謎題、找出被抹去的名字，雙結局等你探索。
+              </p>
+              <span className="mt-4 inline-block font-bold text-blue-300">
+                免費玩線上解謎 →
+              </span>
+            </div>
+          </a>
+          <a
+            href="/games/jigsaw/"
+            className="glass-panel group overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-blue-400/40"
+          >
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src="/games/the-lost-truth-cover.jpg"
+                alt="拼圖解謎遊戲《The Lost Truth 遺失的真相》"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-black">
+                拼圖解謎《The Lost Truth》
+              </h3>
+              <p className="mt-3 leading-7 text-slate-400">
+                《遺失的真相》五種類型共 30 關拼圖遊戲，每關再答 3 道觀察推理題，拼好照片、找回消失的信。
+              </p>
+              <span className="mt-4 inline-block font-bold text-blue-300">
+                免費玩拼圖解謎 →
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section
         id="contact"
         className="scroll-mt-24 border-t border-white/10 py-20"
       >

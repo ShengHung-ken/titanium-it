@@ -19,6 +19,8 @@ export type GameTheme = {
   altLabel?: string;
 };
 
+export type GameFaq = { question: string; answer: string };
+
 export type GameCategory = {
   id: "escape" | "jigsaw";
   label: string;
@@ -28,6 +30,23 @@ export type GameCategory = {
   intro: string;
   heroImage: string | null;
   themes: GameTheme[];
+  // SEO：搜尋標題／說明／關鍵字、分享圖、頁面底部介紹與 FAQ（同步 FAQPage 結構化資料）
+  seoTitle: string;
+  seoDescription: string;
+  seoKeywords: string[];
+  ogImage: string;
+  ogImageAlt: string;
+  seoIntroTitle: string;
+  seoIntro: string;
+  faqs: GameFaq[];
+  featuredGame: {
+    name: string;
+    alternateName: string;
+    description: string;
+    genre: string[];
+    playUrl: string;
+    image: string;
+  };
 };
 
 export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
@@ -40,6 +59,54 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
     intro:
       "線上密室逃脫娛樂平台：多主題、沉浸式、線上即時遊玩。一個人也能玩，和朋友一起更精彩。",
     heroImage: "/games/hero-arch.jpg",
+    seoTitle: "免費線上密室逃脫《霧鐘古堡》｜迷霧之門線上解謎",
+    seoDescription:
+      "免費線上解謎遊戲《迷霧之門》：第一人稱 3D 線上密室逃脫《霧鐘古堡》，11 道主題謎題、雙結局。手機、電腦瀏覽器點開即玩，免下載、免註冊。",
+    seoKeywords: [
+      "線上解謎",
+      "線上解謎遊戲",
+      "密室逃脫",
+      "線上密室逃脫",
+      "免費解謎遊戲",
+      "免費密室逃脫",
+      "霧鐘古堡",
+      "迷霧之門",
+      "MIST GATE",
+      "手機解謎遊戲",
+      "推理遊戲",
+    ],
+    ogImage: "/games/hero-arch.jpg",
+    ogImageAlt: "迷霧之門線上密室逃脫《霧鐘古堡》",
+    seoIntroTitle: "免費線上密室逃脫，手機點開就能玩",
+    seoIntro:
+      "《迷霧之門》是鈦鼎資訊製作的免費線上解謎遊戲平台，主打線上密室逃脫：不用出門、不用下載 App，打開手機或電腦瀏覽器就能進入第一人稱 3D 密室《霧鐘古堡》，在暴風雨夜的古堡裡觀察場景、收集線索、解開 11 道與劇情相連的謎題，走向雙結局之一。謎題以仔細觀察與推理為主，新手也能上手，卡關時還有提示可以看。想找一款免費、免註冊、隨時能玩的線上解謎遊戲，從這裡開始就對了；第二主題《燈塔》也正在製作中。",
+    faqs: [
+      {
+        question: "《霧鐘古堡》是免費的嗎？",
+        answer: "是的，完全免費遊玩，不需要付費或購買道具。",
+      },
+      {
+        question: "需要下載或安裝嗎？",
+        answer: "不用。這是瀏覽器線上解謎遊戲，點開連結就能玩，不必下載或安裝任何程式。",
+      },
+      {
+        question: "手機可以玩嗎？",
+        answer: "可以，手機、平板與電腦瀏覽器都能玩，進度會保存在你的瀏覽器裡，下次打開可以繼續。",
+      },
+      {
+        question: "需要註冊帳號嗎？",
+        answer: "不用註冊、不用登入，點開就能直接開始解謎。",
+      },
+    ],
+    featuredGame: {
+      name: "霧鐘古堡",
+      alternateName: "迷霧之門 MIST GATE：霧鐘古堡",
+      description:
+        "第一人稱 3D 線上密室逃脫解謎遊戲：暴風雨夜走進古堡，找出被抹去的名字，11 道主題謎題、雙結局，手機瀏覽器點開即玩。",
+      genre: ["Puzzle", "Adventure"],
+      playUrl: "/games/mist-bell-castle/",
+      image: "/games/mist-bell-castle-cover.jpg",
+    },
     themes: [
       {
         id: "mist-bell-castle",
@@ -82,6 +149,53 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
     intro:
       "五種類型、共三十關拼圖解謎：主線書房謎案、寫實城市、廢墟探險、奇幻魔法、浮世繪日式，加番外篇。每關 3 道觀察推理題。",
     heroImage: null,
+    seoTitle: "免費拼圖解謎遊戲《The Lost Truth 遺失的真相》30 關線上玩",
+    seoDescription:
+      "免費拼圖解謎遊戲《The Lost Truth／遺失的真相》：五種類型共 30 關拼圖，每關 3 道觀察推理題。手機、電腦瀏覽器點開即玩，免下載、免註冊，進度自動保存。",
+    seoKeywords: [
+      "拼圖解謎",
+      "拼圖遊戲",
+      "線上拼圖",
+      "免費拼圖遊戲",
+      "免費解謎遊戲",
+      "線上解謎遊戲",
+      "The Lost Truth",
+      "遺失的真相",
+      "推理拼圖",
+      "手機拼圖遊戲",
+    ],
+    ogImage: "/games/the-lost-truth-cover.jpg",
+    ogImageAlt: "拼圖解謎遊戲《The Lost Truth 遺失的真相》",
+    seoIntroTitle: "免費線上拼圖解謎，拼圖之外還要動腦推理",
+    seoIntro:
+      "《The Lost Truth／遺失的真相》是鈦鼎資訊製作的免費拼圖解謎遊戲：主線書房謎案、寫實城市、廢墟探險、奇幻魔法、浮世繪日式五種類型，共 30 關線上拼圖。每一關拼好照片後，還要回答 3 道觀察與推理題，找出照片裡消失的信與線索，拼圖和解謎一次滿足。拼片數量由少到多、形狀多變，支援旋轉拼片與提示，進度自動保存。手機、電腦瀏覽器點開即玩，免下載、免註冊，想找一款能慢慢拼、慢慢推理的免費拼圖遊戲，歡迎直接開始。",
+    faqs: [
+      {
+        question: "《The Lost Truth》是免費的嗎？",
+        answer: "是的，五種類型共 30 關全部免費遊玩。",
+      },
+      {
+        question: "需要下載或安裝嗎？",
+        answer: "不用。這是瀏覽器線上拼圖遊戲，點開連結就能玩，免下載、免安裝。",
+      },
+      {
+        question: "手機可以玩嗎？",
+        answer: "可以，手機觸控與電腦滑鼠都支援，進度會自動保存在瀏覽器裡，隨時回來繼續拼。",
+      },
+      {
+        question: "需要註冊帳號嗎？",
+        answer: "不用註冊、不用登入，選一個主題就能直接開始拼圖解謎。",
+      },
+    ],
+    featuredGame: {
+      name: "The Lost Truth",
+      alternateName: "遺失的真相",
+      description:
+        "免費拼圖解謎遊戲：五種類型共 30 關拼圖，每關 3 道觀察推理題，拼好照片、找回消失的信。手機與電腦瀏覽器點開即玩。",
+      genre: ["Puzzle", "Adventure"],
+      playUrl: "/games/the-lost-truth/",
+      image: "/games/the-lost-truth-cover.jpg",
+    },
     themes: [
       {
         id: "jigsaw-study",

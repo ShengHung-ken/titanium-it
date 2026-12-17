@@ -144,6 +144,7 @@ const SITE_GROUP_ORDER = [
   "contact",
   "social",
   "footer",
+  "seo",
 ];
 
 const SITE_GROUP_LABELS: Record<
@@ -159,6 +160,7 @@ const SITE_GROUP_LABELS: Record<
   contact: "聯絡區內容",
   social: "社群與聯絡連結",
   footer: "頁尾",
+  seo: "SEO 與分享設定",
 };
 
 const SERVICE_ICON_OPTIONS = [
@@ -269,7 +271,10 @@ function isMultilineSetting(
     key ===
       "about_description_1" ||
     key ===
-      "about_description_2"
+      "about_description_2" ||
+    key === "seo_description" ||
+    key === "seo_keywords" ||
+    key === "services_description"
   );
 }
 

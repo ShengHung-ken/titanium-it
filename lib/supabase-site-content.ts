@@ -2,9 +2,11 @@ import {
   getSupabaseClient,
 } from "@/lib/supabase";
 
-import type {
-  SiteService,
-  SiteSettingKey,
+import {
+  DEFAULT_SITE_SETTINGS,
+  SITE_SETTING_DEFINITIONS,
+  type SiteService,
+  type SiteSettingKey,
 } from "@/lib/site-content";
 
 export interface AdminSiteSetting {
@@ -139,11 +141,26 @@ export async function fetchAdminSiteSettings(): Promise<
     );
   }
 
-  return (
+  const rows = (
     (data as
       | SiteSettingRow[]
       | null) ?? []
   ).map(mapSettingRow);
+
+  // DB 尚無的新欄位也顯示在後台（預設值），首次儲存時自動建立該列。
+  const existing = new Set(rows.map((row) => row.key));
+  for (const definition of SITE_SETTING_DEFINITIONS) {
+    if (!existing.has(definition.key)) {
+      rows.push({
+        key: definition.key,
+        value: DEFAULT_SITE_SETTINGS[definition.key],
+        groupName: definition.groupName,
+        label: definition.label,
+        sortOrder: definition.sortOrder,
+      });
+    }
+  }
+  return rows;
 }
 
 /**
@@ -182,15 +199,44 @@ export async function updateSiteSetting(
     )
     .single();
 
-  if (error) {
-    throw new Error(
-      `修改網站設定失敗：${error.message}`,
-    );
+  if (!error && data) {
+    return mapSettingRow(data as SiteSettingRow);
   }
 
-  return mapSettingRow(
-    data as SiteSettingRow,
+  // 該設定列尚不存在（新欄位）：依欄位目錄自動建立。
+  const definition = SITE_SETTING_DEFINITIONS.find(
+    (item) => item.key === key,
   );
+  if (!definition) {
+    throw new Error(
+      `修改網站設定失敗：${error?.message ?? "找不到設定欄位"}`,
+    );
+  }
+  const inserted = await supabase
+    .from("site_settings")
+    .insert({
+      setting_key: key,
+      value,
+      group_name: definition.groupName,
+      label: definition.label,
+      sort_order: definition.sortOrder,
+    })
+    .select(
+      `
+        setting_key,
+        value,
+        group_name,
+        label,
+        sort_order
+      `,
+    )
+    .single();
+  if (inserted.error) {
+    throw new Error(
+      `建立網站設定失敗（可能需要先在 Supabase 執行種子 SQL）：${inserted.error.message}`,
+    );
+  }
+  return mapSettingRow(inserted.data as SiteSettingRow);
 }
 
 /**

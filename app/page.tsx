@@ -119,35 +119,35 @@ export default function HomePage() {
         {
           label:
             siteSettings.nav_home,
-          href: "#home",
+          href: siteSettings.nav_home_url,
         },
         {
           label:
             siteSettings.nav_products,
-          href: "#products",
+          href: siteSettings.nav_products_url,
         },
         {
           label:
             siteSettings.nav_services,
-          href: "#services",
+          href: siteSettings.nav_services_url,
         },
         {
-          label: "線上解謎",
-          href: "/games/escape",
+          label: siteSettings.nav_escape,
+          href: siteSettings.nav_escape_url,
         },
         {
-          label: "拼圖解謎",
-          href: "/games/jigsaw",
+          label: siteSettings.nav_jigsaw,
+          href: siteSettings.nav_jigsaw_url,
         },
         {
           label:
             siteSettings.nav_about,
-          href: "#about",
+          href: siteSettings.nav_about_url,
         },
         {
           label:
             siteSettings.nav_contact,
-          href: "#contact",
+          href: siteSettings.nav_contact_url,
         },
       ],
       [siteSettings],
@@ -188,7 +188,7 @@ export default function HomePage() {
         setProductsError(
           getErrorMessage(
             error,
-            "目前無法讀取商品資料。",
+            DEFAULT_SITE_SETTINGS.products_error_fallback,
           ),
         );
       } finally {
@@ -331,8 +331,8 @@ export default function HomePage() {
             }
             aria-label={
               mobileMenuOpen
-                ? "關閉選單"
-                : "開啟選單"
+                ? siteSettings.mobile_menu_close_label
+                : siteSettings.mobile_menu_open_label
             }
             aria-expanded={
               mobileMenuOpen
@@ -418,7 +418,7 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href="#products"
+                href={siteSettings.hero_products_button_url}
                 className="primary-button"
               >
                 {
@@ -427,7 +427,7 @@ export default function HomePage() {
               </a>
 
               <a
-                href="#contact"
+                href={siteSettings.hero_contact_button_url}
                 className="secondary-button"
               >
                 {
@@ -514,7 +514,7 @@ export default function HomePage() {
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">
-            鈦鼎資訊提供桃園地區的電腦維修、筆電故障檢測及客製化電腦組裝，也可洽詢 Windows 重灌、SSD 與記憶體升級。可透過 LINE 提供電腦型號與故障狀況，詢問報價及到府服務範圍。
+            {siteSettings.services_description}
           </p>
         </div>
 
@@ -697,14 +697,14 @@ export default function HomePage() {
                         </div>
 
                         <div className="mt-2 text-2xl font-black text-red-600">
-                          NT$
+                          {siteSettings.products_price_prefix}
                           {formatPrice(
                             product.price,
                           )}
                         </div>
 
                         <a
-                          href="#contact"
+                          href={siteSettings.products_inquiry_button_url}
                           className="mt-4 block w-full rounded-xl bg-slate-950 py-3 text-center text-sm font-bold text-white transition hover:bg-blue-600"
                         >
                           {
@@ -802,7 +802,7 @@ export default function HomePage() {
                   src={
                     siteSettings.line_qr_code_url
                   }
-                  alt={`${siteSettings.brand_name} LINE 官方帳號 QR Code`}
+                  alt={siteSettings.contact_line_qr_alt}
                   className="h-auto w-full"
                 />
               </div>
@@ -900,11 +900,26 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+          {(siteSettings.contact_phone ||
+            siteSettings.contact_address ||
+            siteSettings.contact_hours) && (
+            <div className="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-x-8 gap-y-2 text-center text-sm text-slate-400">
+              {siteSettings.contact_phone && (
+                <span>{siteSettings.contact_phone_label}：{siteSettings.contact_phone}</span>
+              )}
+              {siteSettings.contact_address && (
+                <span>{siteSettings.contact_address_label}：{siteSettings.contact_address}</span>
+              )}
+              {siteSettings.contact_hours && (
+                <span>{siteSettings.contact_hours_label}：{siteSettings.contact_hours}</span>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
-        ©{" "}
+        {siteSettings.footer_copyright_prefix}{" "}
         {new Date().getFullYear()}{" "}
         {
           siteSettings.footer_brand

@@ -1,225 +1,133 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {
+  DEFAULT_SITE_SETTINGS,
+  fetchPublicSiteSettings,
+  type SiteSettings,
+} from "@/lib/site-content";
 
-const siteUrl =
-  "https://titaniumit.rweb.site/";
+async function loadSettings(): Promise<SiteSettings> {
+  try {
+    return await fetchPublicSiteSettings();
+  } catch {
+    return { ...DEFAULT_SITE_SETTINGS };
+  }
+}
 
-const siteTitle =
-  "桃園電腦維修、筆電維修與電腦組裝｜鈦鼎資訊";
-
-const siteDescription =
-  "鈦鼎資訊提供桃園地區桌機與筆電故障檢測、客製化電腦組裝、Windows 重灌及硬體升級。歡迎透過 LINE 洽詢維修、報價與到府服務範圍。";
-
-const logoUrl =
-  "https://titaniumit.rweb.site/logo-titanium.png";
-
-const facebookUrl =
-  "https://www.facebook.com/titaniumit.tw";
-
-const lineUrl =
-  "https://lin.ee/PC2w13i";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-
-  title: {
-    default: siteTitle,
-    template: `%s | 鈦鼎資訊`,
-  },
-
-  description: siteDescription,
-
-  applicationName:
-    "鈦鼎資訊 Titanium IT",
-
-  keywords: [
-    "鈦鼎資訊",
-    "Titanium IT",
-    "電腦維修",
-    "電腦組裝",
-    "客製化電腦",
-    "筆電維修",
-    "硬體升級",
-    "系統重灌",
-    "電腦零組件",
-    "電腦周邊",
-    "電競主機",
-    "SSD 升級",
-    "記憶體升級",
-  ],
-
-  authors: [
-    {
-      name: "鈦鼎資訊",
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await loadSettings();
+  return {
+    metadataBase: new URL(s.seo_site_url),
+    title: {
+      default: s.seo_title,
+      template: `%s | ${s.seo_title_suffix}`,
     },
-  ],
-
-  creator: "鈦鼎資訊",
-  publisher: "鈦鼎資訊",
-
-  category: "technology",
-
-  robots: {
-    index: true,
-    follow: true,
-
-    googleBot: {
+    description: s.seo_description,
+    applicationName: s.seo_application_name,
+    keywords: s.seo_keywords
+      .split(/[,、]/)
+      .map((item) => item.trim())
+      .filter(Boolean),
+    authors: [{ name: s.seo_author }],
+    creator: s.seo_author,
+    publisher: s.seo_author,
+    category: s.seo_category,
+    robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-
-  openGraph: {
-    type: "website",
-    locale: "zh_TW",
-
-    url: "/",
-
-    siteName:
-      "鈦鼎資訊 Titanium IT",
-
-    title: siteTitle,
-
-    description: siteDescription,
-
-    images: [
-      {
-        url: "/logo-titanium.png",
-        width: 1200,
-        height: 630,
-        alt: "鈦鼎資訊 Titanium IT",
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
       },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-
-    title: siteTitle,
-
-    description: siteDescription,
-
-    images: [
-      "/logo-titanium.png",
-    ],
-  },
-
-  alternates: {
-    canonical: "/",
-  },
-
-  icons: {
-    icon: [
-      {
-        url: "/logo-titanium.png",
-        type: "image/png",
-      },
-    ],
-
-    shortcut:
-      "/logo-titanium.png",
-
-    apple:
-      "/logo-titanium.png",
-  },
-};
-
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-
-    name: "鈦鼎資訊",
-
-    alternateName:
-      "Titanium IT",
-
-    url: siteUrl,
-
-    logo: logoUrl,
-
-    email:
-      "mailto:kevin7206160616@gmail.com",
-
-    description:
-      siteDescription,
-
-    areaServed: {
-      "@type": "City",
-      name: "桃園市",
     },
-
-    contactPoint: {
-      "@type": "ContactPoint",
-
-      contactType:
-        "customer service",
-
-      email:
-        "kevin7206160616@gmail.com",
-
-      availableLanguage: [
-        "zh-TW",
+    openGraph: {
+      type: "website",
+      locale: s.seo_locale,
+      url: "/",
+      siteName: s.seo_application_name,
+      title: s.seo_title,
+      description: s.seo_description,
+      images: [
+        {
+          url: s.seo_og_image_url,
+          width: 1200,
+          height: 630,
+          alt: s.seo_og_image_alt,
+        },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: s.seo_title,
+      description: s.seo_description,
+      images: [s.seo_og_image_url],
+    },
+    alternates: { canonical: "/" },
+    icons: {
+      icon: [{ url: s.brand_logo_main, type: "image/png" }],
+      shortcut: s.brand_logo_main,
+      apple: s.brand_logo_main,
+    },
+  };
+}
 
-    sameAs: [
-      facebookUrl,
-      lineUrl,
-    ],
-  },
-
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-
-    name: "鈦鼎資訊",
-
-    alternateName:
-      "Titanium IT",
-
-    url: siteUrl,
-
-    description:
-      siteDescription,
-
-    inLanguage: "zh-Hant-TW",
-
-    publisher: {
+function structuredData(s: SiteSettings) {
+  const logoUrl = new URL(s.brand_logo_main, s.seo_site_url).toString();
+  return [
+    {
+      "@context": "https://schema.org",
       "@type": "Organization",
-
-      name: "鈦鼎資訊",
-
-      logo: {
-        "@type": "ImageObject",
-        url: logoUrl,
+      name: s.brand_name,
+      alternateName: s.brand_name_en,
+      url: s.seo_site_url,
+      logo: logoUrl,
+      email: `mailto:${s.contact_email}`,
+      description: s.seo_description,
+      areaServed: { "@type": "City", name: s.seo_area_served },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: s.contact_email,
+        availableLanguage: ["zh-TW"],
+      },
+      sameAs: [s.facebook_page_url, s.line_add_friend_url],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: s.brand_name,
+      alternateName: s.brand_name_en,
+      url: s.seo_site_url,
+      description: s.seo_description,
+      inLanguage: "zh-Hant-TW",
+      publisher: {
+        "@type": "Organization",
+        name: s.brand_name,
+        logo: { "@type": "ImageObject", url: logoUrl },
       },
     },
-  },
-];
+  ];
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await loadSettings();
   return (
     <html lang="zh-Hant">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html:
-              JSON.stringify(
-                structuredData,
-              ),
+            __html: JSON.stringify(structuredData(settings)),
           }}
         />
       </head>
-
       <body>{children}</body>
     </html>
   );

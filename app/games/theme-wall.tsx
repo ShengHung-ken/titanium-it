@@ -1,16 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Gauge, Play, Users } from "lucide-react";
 import type { GameCategory, GameTheme } from "@/lib/games";
+import {
+  DEFAULT_SITE_SETTINGS,
+  fetchPublicSiteSettings,
+  type SiteSettings,
+} from "@/lib/site-content";
 
-const NAV_ITEMS = [
-  { label: "首頁", href: "/" },
-  { label: "商品專區", href: "/#products" },
-  { label: "服務項目", href: "/#services" },
-  { label: "線上解謎", href: "/games/escape" },
-  { label: "拼圖解謎", href: "/games/jigsaw" },
-  { label: "聯絡我們", href: "/#contact" },
-];
+function navItems(settings: SiteSettings) {
+  const home = (url: string) =>
+    url.startsWith("#") ? `/${url}` : url;
+  return [
+    { label: settings.nav_home, href: home(settings.nav_home_url) },
+    { label: settings.nav_products, href: home(settings.nav_products_url) },
+    { label: settings.nav_services, href: home(settings.nav_services_url) },
+    { label: settings.nav_escape, href: settings.nav_escape_url },
+    { label: settings.nav_jigsaw, href: settings.nav_jigsaw_url },
+    { label: settings.nav_contact, href: home(settings.nav_contact_url) },
+  ];
+}
 
 function ThemeCard({ theme }: { theme: GameTheme }) {
   const live = theme.status === "live" && theme.playUrl;
@@ -99,6 +111,15 @@ function ThemeCard({ theme }: { theme: GameTheme }) {
 }
 
 export default function ThemeWall({ category }: { category: GameCategory }) {
+  const [settings, setSettings] = useState<SiteSettings>({
+    ...DEFAULT_SITE_SETTINGS,
+  });
+  useEffect(() => {
+    fetchPublicSiteSettings()
+      .then(setSettings)
+      .catch(() => {});
+  }, []);
+  const items = navItems(settings);
   return (
     <main className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050910]/90 backdrop-blur-xl">
@@ -124,12 +145,12 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
             </div>
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`transition hover:text-white ${
-                  item.href === `/games/${category.id}` ? "font-bold text-white" : ""
+                  item.href === (category.id === "escape" ? settings.nav_escape_url : settings.nav_jigsaw_url) ? "font-bold text-white" : ""
                 }`}
               >
                 {item.label}
@@ -138,24 +159,24 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
           </nav>
           <nav className="flex items-center gap-2 text-sm lg:hidden">
             <Link
-              href="/games/escape"
+              href={settings.nav_escape_url}
               className={`rounded-lg border px-3 py-2 font-semibold transition ${
                 category.id === "escape"
                   ? "border-blue-400/60 bg-blue-500/15 text-white"
                   : "border-white/15 text-slate-300"
               }`}
             >
-              線上解謎
+              {settings.nav_escape}
             </Link>
             <Link
-              href="/games/jigsaw"
+              href={settings.nav_jigsaw_url}
               className={`rounded-lg border px-3 py-2 font-semibold transition ${
                 category.id === "jigsaw"
                   ? "border-blue-400/60 bg-blue-500/15 text-white"
                   : "border-white/15 text-slate-300"
               }`}
             >
-              拼圖解謎
+              {settings.nav_jigsaw}
             </Link>
           </nav>
         </div>

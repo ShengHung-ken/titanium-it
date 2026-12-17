@@ -58,6 +58,43 @@ export type SiteSettingKey =
   | "line_qr_code_url"
   | "facebook_page_url"
   | "contact_email"
+  | "nav_home_url"
+  | "nav_products_url"
+  | "nav_services_url"
+  | "nav_escape"
+  | "nav_escape_url"
+  | "nav_jigsaw"
+  | "nav_jigsaw_url"
+  | "nav_about_url"
+  | "nav_contact_url"
+  | "mobile_menu_open_label"
+  | "mobile_menu_close_label"
+  | "hero_products_button_url"
+  | "hero_contact_button_url"
+  | "services_description"
+  | "products_price_prefix"
+  | "products_inquiry_button_url"
+  | "products_error_fallback"
+  | "contact_line_qr_alt"
+  | "contact_phone_label"
+  | "contact_phone"
+  | "contact_address_label"
+  | "contact_address"
+  | "contact_hours_label"
+  | "contact_hours"
+  | "footer_copyright_prefix"
+  | "seo_site_url"
+  | "seo_title"
+  | "seo_title_suffix"
+  | "seo_description"
+  | "seo_keywords"
+  | "seo_application_name"
+  | "seo_author"
+  | "seo_category"
+  | "seo_og_image_url"
+  | "seo_og_image_alt"
+  | "seo_area_served"
+  | "seo_locale"
   | "footer_brand";
 
 export type SiteSettings = Record<
@@ -249,9 +286,187 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   contact_email:
     "kevin7206160616@gmail.com",
 
+  nav_home_url: "#home",
+
+  nav_products_url: "#products",
+
+  nav_services_url: "#services",
+
+  nav_escape: "線上解謎",
+
+  nav_escape_url: "/games/escape",
+
+  nav_jigsaw: "拼圖解謎",
+
+  nav_jigsaw_url: "/games/jigsaw",
+
+  nav_about_url: "#about",
+
+  nav_contact_url: "#contact",
+
+  mobile_menu_open_label: "開啟選單",
+
+  mobile_menu_close_label: "關閉選單",
+
+  hero_products_button_url: "#products",
+
+  hero_contact_button_url: "#contact",
+
+  services_description: "鈦鼎資訊提供桃園地區的電腦維修、筆電故障檢測及客製化電腦組裝，也可洽詢 Windows 重灌、SSD 與記憶體升級。可透過 LINE 提供電腦型號與故障狀況，詢問報價及到府服務範圍。",
+
+  products_price_prefix: "NT$",
+
+  products_inquiry_button_url: "#contact",
+
+  products_error_fallback: "目前無法讀取商品資料。",
+
+  contact_line_qr_alt: "鈦鼎資訊 LINE 官方帳號 QR Code",
+
+  contact_phone_label: "電話",
+
+  contact_phone: "",
+
+  contact_address_label: "地址",
+
+  contact_address: "",
+
+  contact_hours_label: "營業時間",
+
+  contact_hours: "",
+
+  footer_copyright_prefix: "©",
+
+  seo_site_url: "https://titaniumit.rweb.site/",
+
+  seo_title: "桃園電腦維修、筆電維修與電腦組裝｜鈦鼎資訊",
+
+  seo_title_suffix: "鈦鼎資訊",
+
+  seo_description: "鈦鼎資訊提供桃園地區桌機與筆電故障檢測、客製化電腦組裝、Windows 重灌及硬體升級。歡迎透過 LINE 洽詢維修、報價與到府服務範圍。",
+
+  seo_keywords: "鈦鼎資訊,Titanium IT,電腦維修,電腦組裝,客製化電腦,筆電維修,硬體升級,系統重灌,電腦零組件,電腦周邊,電競主機,SSD 升級,記憶體升級",
+
+  seo_application_name: "鈦鼎資訊 Titanium IT",
+
+  seo_author: "鈦鼎資訊",
+
+  seo_category: "technology",
+
+  seo_og_image_url: "/logo-titanium.png",
+
+  seo_og_image_alt: "鈦鼎資訊 Titanium IT",
+
+  seo_area_served: "桃園市",
+
+  seo_locale: "zh_TW",
+
   footer_brand:
     "鈦鼎資訊 TITANIUM IT",
 };
+
+export interface SiteSettingDefinition {
+  key: SiteSettingKey;
+  groupName: string;
+  label: string;
+  sortOrder: number;
+}
+
+/** 後台欄位目錄：DB 尚無該列時，後台仍顯示預設值，首次儲存自動建立。 */
+export const SITE_SETTING_DEFINITIONS: SiteSettingDefinition[] = [
+  { key: "brand_name", groupName: "brand", label: "品牌名稱", sortOrder: 10 },
+  { key: "brand_name_en", groupName: "brand", label: "品牌英文名稱", sortOrder: 20 },
+  { key: "brand_logo_shield", groupName: "brand", label: "品牌盾牌 Logo 圖片", sortOrder: 30 },
+  { key: "brand_logo_main", groupName: "brand", label: "品牌主 Logo 圖片", sortOrder: 40 },
+  { key: "nav_home", groupName: "navigation", label: "導覽列 - 首頁", sortOrder: 10 },
+  { key: "nav_home_url", groupName: "navigation", label: "導覽列 - 首頁連結", sortOrder: 20 },
+  { key: "nav_products", groupName: "navigation", label: "導覽列 - 商品專區", sortOrder: 30 },
+  { key: "nav_products_url", groupName: "navigation", label: "導覽列 - 商品專區連結", sortOrder: 40 },
+  { key: "nav_services", groupName: "navigation", label: "導覽列 - 服務項目", sortOrder: 50 },
+  { key: "nav_services_url", groupName: "navigation", label: "導覽列 - 服務項目連結", sortOrder: 60 },
+  { key: "nav_escape", groupName: "navigation", label: "導覽列 - 線上解謎", sortOrder: 70 },
+  { key: "nav_escape_url", groupName: "navigation", label: "導覽列 - 線上解謎連結", sortOrder: 80 },
+  { key: "nav_jigsaw", groupName: "navigation", label: "導覽列 - 拼圖解謎", sortOrder: 90 },
+  { key: "nav_jigsaw_url", groupName: "navigation", label: "導覽列 - 拼圖解謎連結", sortOrder: 100 },
+  { key: "nav_about", groupName: "navigation", label: "導覽列 - 關於我們", sortOrder: 110 },
+  { key: "nav_about_url", groupName: "navigation", label: "導覽列 - 關於我們連結", sortOrder: 120 },
+  { key: "nav_contact", groupName: "navigation", label: "導覽列 - 聯絡我們", sortOrder: 130 },
+  { key: "nav_contact_url", groupName: "navigation", label: "導覽列 - 聯絡我們連結", sortOrder: 140 },
+  { key: "mobile_menu_open_label", groupName: "navigation", label: "手機選單 - 開啟按鈕說明", sortOrder: 150 },
+  { key: "mobile_menu_close_label", groupName: "navigation", label: "手機選單 - 關閉按鈕說明", sortOrder: 160 },
+  { key: "hero_badge", groupName: "hero", label: "Hero 標籤", sortOrder: 10 },
+  { key: "hero_title_before", groupName: "hero", label: "Hero 主標題前段", sortOrder: 20 },
+  { key: "hero_title_accent", groupName: "hero", label: "Hero 主標題強調字", sortOrder: 30 },
+  { key: "hero_title_after", groupName: "hero", label: "Hero 主標題後段", sortOrder: 40 },
+  { key: "hero_subtitle", groupName: "hero", label: "Hero 副標題", sortOrder: 50 },
+  { key: "hero_description", groupName: "hero", label: "Hero 說明", sortOrder: 60 },
+  { key: "hero_products_button", groupName: "hero", label: "Hero 商品按鈕文字", sortOrder: 70 },
+  { key: "hero_contact_button", groupName: "hero", label: "Hero 聯絡按鈕文字", sortOrder: 80 },
+  { key: "hero_card_1_title", groupName: "hero", label: "Hero 卡片 1 標題", sortOrder: 90 },
+  { key: "hero_card_1_description", groupName: "hero", label: "Hero 卡片 1 說明", sortOrder: 100 },
+  { key: "hero_card_2_title", groupName: "hero", label: "Hero 卡片 2 標題", sortOrder: 110 },
+  { key: "hero_card_2_description", groupName: "hero", label: "Hero 卡片 2 說明", sortOrder: 120 },
+  { key: "hero_products_button_url", groupName: "hero", label: "Hero 商品按鈕連結", sortOrder: 130 },
+  { key: "hero_contact_button_url", groupName: "hero", label: "Hero 聯絡按鈕連結", sortOrder: 140 },
+  { key: "services_eyebrow", groupName: "services", label: "服務區小標", sortOrder: 10 },
+  { key: "services_title", groupName: "services", label: "服務區標題", sortOrder: 20 },
+  { key: "services_description", groupName: "services", label: "服務區說明", sortOrder: 30 },
+  { key: "products_eyebrow", groupName: "products", label: "商品區小標", sortOrder: 10 },
+  { key: "products_title", groupName: "products", label: "商品區標題", sortOrder: 20 },
+  { key: "products_description", groupName: "products", label: "商品區說明", sortOrder: 30 },
+  { key: "products_loading_title", groupName: "products", label: "商品讀取中標題", sortOrder: 40 },
+  { key: "products_loading_description", groupName: "products", label: "商品讀取中說明", sortOrder: 50 },
+  { key: "products_error_title", groupName: "products", label: "商品讀取失敗標題", sortOrder: 60 },
+  { key: "products_empty", groupName: "products", label: "商品空白訊息", sortOrder: 70 },
+  { key: "products_stock_label", groupName: "products", label: "商品庫存標籤", sortOrder: 80 },
+  { key: "products_inquiry_button", groupName: "products", label: "商品詢問按鈕文字", sortOrder: 90 },
+  { key: "products_price_prefix", groupName: "products", label: "商品價格前綴", sortOrder: 100 },
+  { key: "products_inquiry_button_url", groupName: "products", label: "商品詢問按鈕連結", sortOrder: 110 },
+  { key: "products_error_fallback", groupName: "products", label: "商品讀取失敗預設訊息", sortOrder: 120 },
+  { key: "about_eyebrow", groupName: "about", label: "關於區小標", sortOrder: 10 },
+  { key: "about_title", groupName: "about", label: "關於區標題", sortOrder: 20 },
+  { key: "about_description_1", groupName: "about", label: "關於區說明 1", sortOrder: 30 },
+  { key: "about_description_2", groupName: "about", label: "關於區說明 2", sortOrder: 40 },
+  { key: "about_feature_1", groupName: "about", label: "關於區特色 1", sortOrder: 50 },
+  { key: "about_feature_2", groupName: "about", label: "關於區特色 2", sortOrder: 60 },
+  { key: "about_feature_3", groupName: "about", label: "關於區特色 3", sortOrder: 70 },
+  { key: "about_feature_4", groupName: "about", label: "關於區特色 4", sortOrder: 80 },
+  { key: "contact_title", groupName: "contact", label: "聯絡區標題", sortOrder: 10 },
+  { key: "contact_description", groupName: "contact", label: "聯絡區說明", sortOrder: 20 },
+  { key: "contact_line_title", groupName: "contact", label: "LINE 卡片標題", sortOrder: 30 },
+  { key: "contact_line_description", groupName: "contact", label: "LINE 卡片說明", sortOrder: 40 },
+  { key: "contact_line_button", groupName: "contact", label: "LINE 按鈕文字", sortOrder: 50 },
+  { key: "contact_facebook_button", groupName: "contact", label: "Facebook 按鈕文字", sortOrder: 60 },
+  { key: "contact_email_title", groupName: "contact", label: "Email 卡片標題", sortOrder: 70 },
+  { key: "contact_email_button", groupName: "contact", label: "Email 按鈕文字", sortOrder: 80 },
+  { key: "contact_service_title", groupName: "contact", label: "諮詢卡片標題", sortOrder: 90 },
+  { key: "contact_service_description", groupName: "contact", label: "諮詢卡片說明", sortOrder: 100 },
+  { key: "contact_service_button", groupName: "contact", label: "諮詢按鈕文字", sortOrder: 110 },
+  { key: "contact_email", groupName: "contact", label: "聯絡 Email", sortOrder: 120 },
+  { key: "contact_line_qr_alt", groupName: "contact", label: "LINE QR Code 圖片說明", sortOrder: 130 },
+  { key: "contact_phone_label", groupName: "contact", label: "電話標籤", sortOrder: 140 },
+  { key: "contact_phone", groupName: "contact", label: "電話（空白不顯示）", sortOrder: 150 },
+  { key: "contact_address_label", groupName: "contact", label: "地址標籤", sortOrder: 160 },
+  { key: "contact_address", groupName: "contact", label: "地址（空白不顯示）", sortOrder: 170 },
+  { key: "contact_hours_label", groupName: "contact", label: "營業時間標籤", sortOrder: 180 },
+  { key: "contact_hours", groupName: "contact", label: "營業時間（空白不顯示）", sortOrder: 190 },
+  { key: "line_add_friend_url", groupName: "social", label: "LINE 加好友連結", sortOrder: 10 },
+  { key: "line_qr_code_url", groupName: "social", label: "LINE QR Code 圖片", sortOrder: 20 },
+  { key: "facebook_page_url", groupName: "social", label: "Facebook 粉絲專頁連結", sortOrder: 30 },
+  { key: "footer_copyright_prefix", groupName: "footer", label: "頁尾版權符號", sortOrder: 10 },
+  { key: "footer_brand", groupName: "footer", label: "頁尾品牌文字", sortOrder: 20 },
+  { key: "seo_site_url", groupName: "seo", label: "SEO 網站網址", sortOrder: 10 },
+  { key: "seo_title", groupName: "seo", label: "SEO 首頁標題", sortOrder: 20 },
+  { key: "seo_title_suffix", groupName: "seo", label: "SEO 標題後綴", sortOrder: 30 },
+  { key: "seo_description", groupName: "seo", label: "SEO 說明", sortOrder: 40 },
+  { key: "seo_keywords", groupName: "seo", label: "SEO 關鍵字（逗號分隔）", sortOrder: 50 },
+  { key: "seo_application_name", groupName: "seo", label: "SEO 應用程式名稱", sortOrder: 60 },
+  { key: "seo_author", groupName: "seo", label: "SEO 作者／發行者", sortOrder: 70 },
+  { key: "seo_category", groupName: "seo", label: "SEO 分類", sortOrder: 80 },
+  { key: "seo_og_image_url", groupName: "seo", label: "SEO 分享圖片", sortOrder: 90 },
+  { key: "seo_og_image_alt", groupName: "seo", label: "SEO 分享圖片說明", sortOrder: 100 },
+  { key: "seo_area_served", groupName: "seo", label: "SEO 服務地區", sortOrder: 110 },
+  { key: "seo_locale", groupName: "seo", label: "SEO 語系", sortOrder: 120 },
+];
 
 export const DEFAULT_SITE_SERVICES: SiteService[] = [
   {
@@ -360,7 +575,10 @@ function mergeSettings(
         row.setting_key as SiteSettingKey;
 
       settings[key] =
-        row.value;
+        row.value.trim() === "" &&
+        DEFAULT_SITE_SETTINGS[key] !== ""
+          ? DEFAULT_SITE_SETTINGS[key]
+          : row.value;
     }
   }
 

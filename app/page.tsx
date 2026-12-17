@@ -132,6 +132,14 @@ export default function HomePage() {
           href: "#services",
         },
         {
+          label: "線上解謎",
+          href: "/games/escape",
+        },
+        {
+          label: "拼圖解謎",
+          href: "/games/jigsaw",
+        },
+        {
           label:
             siteSettings.nav_about,
           href: "#about",

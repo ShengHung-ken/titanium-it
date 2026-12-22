@@ -57,7 +57,7 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
     brandEn: "MIST GATE",
     slogan: "穿越迷霧，揭開真相。",
     intro:
-      "線上密室逃脫娛樂平台：多主題、沉浸式、線上即時遊玩。一個人也能玩，和朋友一起更精彩。",
+      "線上密室逃脫娛樂平台：多主題、沉浸式、手機點開即玩，單人完整體驗。",
     heroImage: "/games/hero-arch.jpg",
     seoTitle: "免費線上密室逃脫《霧鐘古堡》｜迷霧之門線上解謎",
     seoDescription:

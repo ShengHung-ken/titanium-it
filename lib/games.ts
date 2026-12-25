@@ -59,9 +59,9 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
     intro:
       "線上密室逃脫娛樂平台：多主題、沉浸式、手機點開即玩，單人完整體驗。",
     heroImage: "/games/hero-arch.jpg",
-    seoTitle: "免費線上密室逃脫《霧鐘古堡》｜迷霧之門線上解謎",
+    seoTitle: "免費線上密室逃脫《霧鐘古堡》《燈塔》｜迷霧之門線上解謎",
     seoDescription:
-      "免費線上解謎遊戲《迷霧之門》：第一人稱 3D 線上密室逃脫《霧鐘古堡》，11 道主題謎題、雙結局。手機、電腦瀏覽器點開即玩，免下載、免註冊。",
+      "免費線上解謎遊戲《迷霧之門》：第一人稱 3D 線上密室逃脫《霧鐘古堡》與《燈塔》，共 26 道主題謎題、雙結局。手機、電腦瀏覽器點開即玩，免下載、免註冊。",
     seoKeywords: [
       "線上解謎",
       "線上解謎遊戲",
@@ -70,6 +70,7 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
       "免費解謎遊戲",
       "免費密室逃脫",
       "霧鐘古堡",
+      "燈塔解謎",
       "迷霧之門",
       "MIST GATE",
       "手機解謎遊戲",
@@ -79,7 +80,7 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
     ogImageAlt: "迷霧之門線上密室逃脫《霧鐘古堡》",
     seoIntroTitle: "免費線上密室逃脫，手機點開就能玩",
     seoIntro:
-      "《迷霧之門》是鈦鼎資訊製作的免費線上解謎遊戲平台，主打線上密室逃脫：不用出門、不用下載 App，打開手機或電腦瀏覽器就能進入第一人稱 3D 密室《霧鐘古堡》，在暴風雨夜的古堡裡觀察場景、收集線索、解開 11 道與劇情相連的謎題，走向雙結局之一。謎題以仔細觀察與推理為主，新手也能上手，卡關時還有提示可以看。想找一款免費、免註冊、隨時能玩的線上解謎遊戲，從這裡開始就對了；第二主題《燈塔》也正在製作中。",
+      "《迷霧之門》是鈦鼎資訊製作的免費線上解謎遊戲平台，主打線上密室逃脫：不用出門、不用下載 App，打開手機或電腦瀏覽器就能進入第一人稱 3D 密室《霧鐘古堡》，在暴風雨夜的古堡裡觀察場景、收集線索、解開 11 道與劇情相連的謎題，走向雙結局之一。謎題以仔細觀察與推理為主，新手也能上手，卡關時還有提示可以看。想找一款免費、免註冊、隨時能玩的線上解謎遊戲，從這裡開始就對了；第二主題《燈塔》也已上線：霧夜登島修燈，15 道謎題、雙結局。",
     faqs: [
       {
         question: "《霧鐘古堡》是免費的嗎？",
@@ -116,7 +117,7 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
           "暴風雨夜走進古堡，找出被抹去的名字。第一人稱 3D 密室逃脫，11 道主題謎題、雙結局，手機點開即玩。",
         cover: "/games/mist-bell-castle-cover.jpg",
         tags: ["恐怖", "推理", "劇情"],
-        difficulty: "中等",
+        difficulty: "簡單",
         time: "40–55 分鐘",
         players: "單人",
         status: "live",
@@ -129,14 +130,16 @@ export const GAME_CATEGORIES: Record<GameCategory["id"], GameCategory> = {
         id: "lighthouse",
         title: "燈塔",
         subtitle: "〈霧裡的守燈人〉",
-        intro: "齒輪傳動、光束訊號、透鏡校準——守燈人的名字，為什麼被抹去？",
-        cover: null,
+        intro:
+          "霧夜登上孤島燈塔，修好熄滅的燈、找回被抹去的名字。第一人稱 3D 密室逃脫，15 道主題謎題、雙結局，手機點開即玩。",
+        cover: "/games/lighthouse-cover.jpg",
         tags: ["推理", "冒險", "劇情"],
         difficulty: "中等",
-        time: "敬請期待",
+        time: "55–75 分鐘",
         players: "單人",
-        status: "coming-soon",
-        playUrl: null,
+        status: "live",
+        // 官網直接遊玩：存檔存在官網網域，穩定保留
+        playUrl: "/games/lighthouse/",
       },
     ],
   },

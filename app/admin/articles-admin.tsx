@@ -41,6 +41,18 @@ function todayTaipei(): string {
   }).format(new Date());
 }
 
+/** 後台狀態：下架 / 排程中（已上架但發布時間未到，前台隱藏）/ 已上架 */
+function articleStatus(article: Article): { label: string; className: string } {
+  if (!article.published) {
+    return { label: "已下架", className: "bg-white/10 text-slate-400" };
+  }
+  const when = new Date(article.publishedAt).getTime();
+  if (!Number.isNaN(when) && when > Date.now()) {
+    return { label: "排程中", className: "bg-amber-500/15 text-amber-300" };
+  }
+  return { label: "已上架", className: "bg-green-500/15 text-green-300" };
+}
+
 const INITIAL_FORM: ArticleFormState = {
   title: "",
   slug: "",
@@ -272,8 +284,11 @@ export default function ArticlesAdmin() {
         <div className="border-b border-white/10 p-6">
           <h2 className="text-xl font-black">文章列表</h2>
           <p className="mt-1 text-sm text-slate-500">
-            共 {articles.length} 篇，上架{" "}
-            {articles.filter((a) => a.published).length} 篇。資料儲存在
+            共 {articles.length} 篇，已上架{" "}
+            {articles.filter((a) => articleStatus(a).label === "已上架").length}{" "}
+            篇，排程中{" "}
+            {articles.filter((a) => articleStatus(a).label === "排程中").length}{" "}
+            篇（未來日期，前台到期自動顯示）。資料儲存在
             Supabase Database
           </p>
         </div>
@@ -330,15 +345,16 @@ export default function ArticlesAdmin() {
                       {formatArticleDate(article.publishedAt)}
                     </td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${
-                          article.published
-                            ? "bg-green-500/15 text-green-300"
-                            : "bg-white/10 text-slate-400"
-                        }`}
-                      >
-                        {article.published ? "上架中" : "已下架"}
-                      </span>
+                      {(() => {
+                        const status = articleStatus(article);
+                        return (
+                          <span
+                            className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${status.className}`}
+                          >
+                            {status.label}
+                          </span>
+                        );
+                      })()}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-2">

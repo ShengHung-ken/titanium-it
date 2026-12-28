@@ -50,8 +50,17 @@ function requireSupabase() {
 }
 
 /**
- * 前台公開文章：讀 Supabase 已發布文章；
- * 表不存在 / 讀取失敗 / 無已發布文章時，fallback 內建 7 篇。
+ * 前台可見條件：published=true 且發布時間已到（published_at 為 null 視為已發布）。
+ * 未來日期文章（FB 同步排程）到期前前台不顯示，後台仍看得到。
+ * 列表 / 內頁 / 首頁最新文章 / 相關文章都走下面兩個共用查詢，統一套用。
+ */
+function publicVisibilityFilter(): string {
+  return `published_at.is.null,published_at.lte.${new Date().toISOString()}`;
+}
+
+/**
+ * 前台公開文章：讀 Supabase 已發布且時間已到的文章；
+ * 表不存在 / 讀取失敗 / 無可見文章時，fallback 內建 7 篇。
  */
 export async function fetchPublicArticles(): Promise<Article[]> {
   const supabase = getSupabaseClient();
@@ -61,6 +70,7 @@ export async function fetchPublicArticles(): Promise<Article[]> {
       .from("articles")
       .select("*")
       .eq("published", true)
+      .or(publicVisibilityFilter())
       .order("published_at", { ascending: false });
     if (error || !data || data.length === 0) return BUILTIN_ARTICLES;
     return (data as ArticleRow[]).map(mapRow);
@@ -81,6 +91,7 @@ export async function fetchPublicArticleBySlug(
         .select("*")
         .eq("slug", slug)
         .eq("published", true)
+        .or(publicVisibilityFilter())
         .maybeSingle();
       if (!error && data) return mapRow(data as ArticleRow);
     } catch {

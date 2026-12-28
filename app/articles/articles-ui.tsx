@@ -40,6 +40,7 @@ export function ArticlesHeader() {
     { label: settings.nav_services, href: home(settings.nav_services_url) },
     { label: settings.nav_escape, href: settings.nav_escape_url },
     { label: settings.nav_jigsaw, href: settings.nav_jigsaw_url },
+    { label: settings.nav_starfront, href: settings.nav_starfront_url },
     { label: settings.nav_articles, href: settings.nav_articles_url },
     { label: settings.nav_contact, href: home(settings.nav_contact_url) },
   ];

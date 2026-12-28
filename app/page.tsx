@@ -164,6 +164,10 @@ export default function HomePage() {
           href: siteSettings.nav_jigsaw_url,
         },
         {
+          label: siteSettings.nav_starfront,
+          href: siteSettings.nav_starfront_url,
+        },
+        {
           label: siteSettings.nav_articles,
           href: siteSettings.nav_articles_url,
         },
@@ -834,13 +838,13 @@ export default function HomePage() {
             FREE ONLINE GAMES
           </p>
           <h2 className="mt-2 text-4xl font-black">
-            免費線上解謎遊戲
+            免費線上遊戲
           </h2>
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">
-            鈦鼎資訊自製的免費線上解謎遊戲，手機、電腦瀏覽器點開即玩，免下載、免註冊。喜歡密室逃脫與拼圖推理的朋友，歡迎直接開始。
+            鈦鼎資訊自製的免費線上遊戲，手機、電腦瀏覽器點開即玩，免下載。密室逃脫、拼圖推理、塔防養成，歡迎直接開始。
           </p>
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           <a
             href="/games/escape/"
             className="glass-panel group overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-blue-400/40"
@@ -888,6 +892,31 @@ export default function HomePage() {
               </p>
               <span className="mt-4 inline-block font-bold text-blue-300">
                 免費玩拼圖解謎 →
+              </span>
+            </div>
+          </a>
+          <a
+            href="/games/starfront-defense/"
+            className="glass-panel group overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-blue-400/40"
+          >
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src="/games/starfront-defense-cover.jpg"
+                alt="塔防養成遊戲《STARFRONT DEFENSE 星域防線》"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-black">
+                塔防養成《星域防線》
+              </h3>
+              <p className="mt-3 leading-7 text-slate-400">
+                四大區域、50 種防禦塔抽卡養成、英雄上陣與無盡模式。遊客或 Google 登入，雲端存檔換裝置接續玩。
+              </p>
+              <span className="mt-4 inline-block font-bold text-blue-300">
+                免費玩星域防線 →
               </span>
             </div>
           </a>

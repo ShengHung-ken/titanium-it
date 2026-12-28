@@ -65,6 +65,8 @@ export type SiteSettingKey =
   | "nav_escape_url"
   | "nav_jigsaw"
   | "nav_jigsaw_url"
+  | "nav_starfront"
+  | "nav_starfront_url"
   | "nav_articles"
   | "nav_articles_url"
   | "nav_about_url"
@@ -302,6 +304,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 
   nav_jigsaw_url: "/games/jigsaw",
 
+  nav_starfront: "星域防線",
+
+  nav_starfront_url: "/games/starfront-defense/",
+
   nav_articles: "文章",
 
   nav_articles_url: "/articles/",
@@ -393,6 +399,8 @@ export const SITE_SETTING_DEFINITIONS: SiteSettingDefinition[] = [
   { key: "nav_escape_url", groupName: "navigation", label: "導覽列 - 線上解謎連結", sortOrder: 80 },
   { key: "nav_jigsaw", groupName: "navigation", label: "導覽列 - 拼圖解謎", sortOrder: 90 },
   { key: "nav_jigsaw_url", groupName: "navigation", label: "導覽列 - 拼圖解謎連結", sortOrder: 100 },
+  { key: "nav_starfront", groupName: "navigation", label: "導覽列 - 星域防線", sortOrder: 101 },
+  { key: "nav_starfront_url", groupName: "navigation", label: "導覽列 - 星域防線連結", sortOrder: 102 },
   { key: "nav_articles", groupName: "navigation", label: "導覽列 - 文章", sortOrder: 105 },
   { key: "nav_articles_url", groupName: "navigation", label: "導覽列 - 文章連結", sortOrder: 106 },
   { key: "nav_about", groupName: "navigation", label: "導覽列 - 關於我們", sortOrder: 110 },

@@ -44,6 +44,12 @@ import {
 } from "@/lib/supabase-articles";
 
 import {
+  FacebookIconLink,
+  FollowFacebookButton,
+  FooterSocialLinks,
+} from "./social-links";
+
+import {
   DEFAULT_SITE_SERVICES,
   DEFAULT_SITE_SETTINGS,
   fetchPublicSiteContent,
@@ -351,6 +357,13 @@ export default function HomePage() {
             )}
           </nav>
 
+          <div className="flex shrink-0 items-center gap-2">
+            <FacebookIconLink
+              href={
+                siteSettings.facebook_page_url
+              }
+            />
+
           <button
             type="button"
             onClick={() =>
@@ -375,6 +388,7 @@ export default function HomePage() {
               <Menu className="h-6 w-6" />
             )}
           </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
@@ -400,6 +414,17 @@ export default function HomePage() {
                   </a>
                 ),
               )}
+              <a
+                href={
+                  siteSettings.facebook_page_url
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobileMenu}
+                className="rounded-xl border border-[#1877f2]/40 bg-[#1877f2]/10 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:bg-[#1877f2]/20 hover:text-white"
+              >
+                Facebook 粉絲專頁
+              </a>
             </nav>
           </div>
         )}
@@ -937,6 +962,23 @@ export default function HomePage() {
             </a>
           ))}
         </div>
+        <div className="glass-panel mt-8 flex flex-col items-center gap-4 rounded-3xl px-6 py-6 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <h3 className="text-lg font-black">
+              粉絲專頁每週更新電腦知識
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-slate-400">
+              電腦故障判斷、升級保養小提醒，追蹤鈦鼎資訊 Facebook 粉絲專頁就不會錯過新文章。
+            </p>
+          </div>
+          <div className="shrink-0">
+            <FollowFacebookButton
+              href={
+                siteSettings.facebook_page_url
+              }
+            />
+          </div>
+        </div>
       </section>
 
       <section
@@ -1088,6 +1130,14 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
+        <FooterSocialLinks
+          facebookUrl={
+            siteSettings.facebook_page_url
+          }
+          lineUrl={
+            siteSettings.line_add_friend_url
+          }
+        />
         {siteSettings.footer_copyright_prefix}{" "}
         {new Date().getFullYear()}{" "}
         {

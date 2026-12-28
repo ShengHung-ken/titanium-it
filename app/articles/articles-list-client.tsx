@@ -4,11 +4,23 @@ import { useEffect, useMemo, useState } from "react";
 import { BUILTIN_ARTICLES, type Article } from "@/lib/articles";
 import { fetchPublicArticles } from "@/lib/supabase-articles";
 import { ArticleCard, ArticlesFooter, ArticlesHeader } from "./articles-ui";
+import {
+  DEFAULT_SITE_SETTINGS,
+  fetchPublicSiteSettings,
+  type SiteSettings,
+} from "@/lib/site-content";
+import { FollowFacebookButton, ShareToFacebookButton } from "../social-links";
 
 export default function ArticlesListClient() {
   // 先顯示內建文章（靜態輸出即有內容），再以 Supabase 最新資料覆蓋
   const [articles, setArticles] = useState<Article[]>(BUILTIN_ARTICLES);
   const [category, setCategory] = useState("全部");
+  const [settings, setSettings] = useState<SiteSettings>({
+    ...DEFAULT_SITE_SETTINGS,
+  });
+  useEffect(() => {
+    fetchPublicSiteSettings().then(setSettings).catch(() => {});
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +91,18 @@ export default function ArticlesListClient() {
             ))}
           </div>
         )}
+        <div className="glass-panel mt-10 flex flex-col items-center gap-4 rounded-3xl px-6 py-6 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <h2 className="text-lg font-black">粉絲專頁每週更新電腦知識</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-400">
+              追蹤鈦鼎資訊 Facebook 粉絲專頁，新文章和維修小提醒都會先在那邊出現；覺得實用也歡迎分享給朋友。
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-center gap-3">
+            <ShareToFacebookButton url="https://titaniumit.rweb.site/articles/" />
+            <FollowFacebookButton href={settings.facebook_page_url} />
+          </div>
+        </div>
       </section>
       <ArticlesFooter />
     </main>

@@ -17,6 +17,13 @@ import {
   type SiteSettings,
 } from "@/lib/site-content";
 import MarkdownContent from "./markdown";
+import {
+  FacebookIconLink,
+  FollowFacebookButton,
+  FooterSocialLinks,
+  ShareToFacebookButton,
+} from "../social-links";
+import { BUILTIN_ARTICLES } from "@/lib/articles";
 
 export function ArticlesHeader() {
   const [settings, setSettings] = useState<SiteSettings>({
@@ -75,6 +82,8 @@ export function ArticlesHeader() {
             </Link>
           ))}
         </nav>
+        <div className="flex shrink-0 items-center gap-2">
+          <FacebookIconLink href={settings.facebook_page_url} />
         <nav className="flex items-center gap-2 text-sm lg:hidden">
           <Link
             href="/"
@@ -89,6 +98,7 @@ export function ArticlesHeader() {
             {settings.nav_articles}
           </Link>
         </nav>
+        </div>
       </div>
     </header>
   );
@@ -136,8 +146,18 @@ export function ArticleCard({ article }: { article: Article }) {
 }
 
 export function ArticlesFooter() {
+  const [settings, setSettings] = useState<SiteSettings>({
+    ...DEFAULT_SITE_SETTINGS,
+  });
+  useEffect(() => {
+    fetchPublicSiteSettings().then(setSettings).catch(() => {});
+  }, []);
   return (
     <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
+      <FooterSocialLinks
+        facebookUrl={settings.facebook_page_url}
+        lineUrl={settings.line_add_friend_url}
+      />
       <p>© 2026 李李昇鴻／鈦鼎資訊 Titanium IT</p>
       <p className="mt-2 text-xs">桃園電腦維修・筆電維修・電腦組裝升級</p>
     </footer>
@@ -156,6 +176,12 @@ export function ArticleDetail({
   const [related, setRelated] = useState<Article[]>([]);
   const [loading, setLoading] = useState(!initialArticle);
   const [notFound, setNotFound] = useState(false);
+  const [settings, setSettings] = useState<SiteSettings>({
+    ...DEFAULT_SITE_SETTINGS,
+  });
+  useEffect(() => {
+    fetchPublicSiteSettings().then(setSettings).catch(() => {});
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -251,6 +277,22 @@ export function ArticleDetail({
           <MarkdownContent content={article.content} />
         </div>
 
+        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+          <span className="text-sm font-bold text-slate-300">
+            覺得實用，分享給朋友：
+          </span>
+          <ShareToFacebookButton
+            url={
+              BUILTIN_ARTICLES.some((item) => item.slug === article.slug)
+                ? `https://titaniumit.rweb.site/articles/${article.slug}/`
+                : typeof window !== "undefined"
+                  ? window.location.href
+                  : `https://titaniumit.rweb.site/articles/view/?slug=${encodeURIComponent(article.slug)}`
+            }
+          />
+          <FollowFacebookButton href={settings.facebook_page_url} />
+        </div>
+
         <div className="glass-panel mt-12 rounded-3xl p-6 text-center sm:p-8">
           <h2 className="text-xl font-black">電腦有狀況，先傳 LINE 問我</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">
@@ -258,7 +300,7 @@ export function ArticleDetail({
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
-              href="https://lin.ee/PC2w13i"
+              href={settings.line_add_friend_url}
               target="_blank"
               rel="noopener noreferrer"
               className="primary-button gap-2"

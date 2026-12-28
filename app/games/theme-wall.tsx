@@ -10,6 +10,7 @@ import {
   fetchPublicSiteSettings,
   type SiteSettings,
 } from "@/lib/site-content";
+import { FacebookIconLink, FooterSocialLinks } from "../social-links";
 
 function navItems(settings: SiteSettings) {
   const home = (url: string) =>
@@ -158,6 +159,8 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
               </Link>
             ))}
           </nav>
+          <div className="flex shrink-0 items-center gap-2">
+            <FacebookIconLink href={settings.facebook_page_url} />
           <nav className="flex items-center gap-2 text-sm lg:hidden">
             <Link
               href={settings.nav_escape_url}
@@ -180,6 +183,7 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
               {settings.nav_jigsaw}
             </Link>
           </nav>
+          </div>
         </div>
       </header>
 
@@ -292,6 +296,10 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
       </section>
 
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
+        <FooterSocialLinks
+          facebookUrl={settings.facebook_page_url}
+          lineUrl={settings.line_add_friend_url}
+        />
         <p>© 2026 李李昇鴻／鈦鼎資訊 Titanium IT</p>
         <p className="mt-2 text-xs">
           遊戲圖像與程式碼含 AI 生成／輔助開發；音樂與音效為原創程序化合成。

@@ -23,6 +23,7 @@ import {
   FileText,
   ImagePlus,
   LogOut,
+  Newspaper,
   Pencil,
   Plus,
   Save,
@@ -72,6 +73,8 @@ import {
   getSupabaseClient,
 } from "@/lib/supabase";
 
+import ArticlesAdmin from "./articles-admin";
+
 import type {
   SiteService,
   SiteSettingKey,
@@ -91,6 +94,7 @@ import {
 
 type AdminSection =
   | "products"
+  | "articles"
   | "content"
   | "services";
 
@@ -2252,7 +2256,7 @@ export default function AdminPage() {
             </h1>
 
             <p className="mt-2 text-slate-400">
-              商品、網站內容、服務項目與瀏覽統計由
+              商品、文章、網站內容、服務項目與瀏覽統計由
               Supabase 管理
             </p>
           </div>
@@ -2277,7 +2281,7 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <section className="mb-6 grid gap-3 rounded-3xl border border-white/10 bg-[#0b111d] p-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="mb-6 grid gap-3 rounded-3xl border border-white/10 bg-[#0b111d] p-3 sm:grid-cols-2 xl:grid-cols-5">
           <AdminTab
             active={
               activeSection ===
@@ -2293,6 +2297,23 @@ export default function AdminPage() {
             }
             title="商品管理"
             description="商品、多圖片、庫存與上下架"
+          />
+
+          <AdminTab
+            active={
+              activeSection ===
+              "articles"
+            }
+            onClick={() =>
+              switchSection(
+                "articles",
+              )
+            }
+            icon={
+              <Newspaper className="h-5 w-5" />
+            }
+            title="文章管理"
+            description="新增、編輯、上下架官網文章"
           />
 
           <AdminTab
@@ -3389,6 +3410,9 @@ Intel Core i5
             </div>
           </form>
         )}
+
+        {activeSection ===
+          "articles" && <ArticlesAdmin />}
 
         {activeSection ===
           "services" && (

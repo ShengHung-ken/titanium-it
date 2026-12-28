@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BUILTIN_ARTICLES } from "@/lib/articles";
 
 export const dynamic = "force-static";
 
@@ -25,6 +26,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/articles/`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...BUILTIN_ARTICLES.map((article) => ({
+      url: `${baseUrl}/articles/${article.slug}/`,
+      lastModified: new Date(article.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${baseUrl}/games/mist-bell-castle/`,
       lastModified: new Date(),

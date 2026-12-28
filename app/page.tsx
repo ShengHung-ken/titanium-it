@@ -33,6 +33,17 @@ import {
 } from "@/lib/supabase-products";
 
 import {
+  BUILTIN_ARTICLES,
+  articleHref,
+  formatArticleDate,
+  type Article,
+} from "@/lib/articles";
+
+import {
+  fetchPublicArticles,
+} from "@/lib/supabase-articles";
+
+import {
   DEFAULT_SITE_SERVICES,
   DEFAULT_SITE_SETTINGS,
   fetchPublicSiteContent,
@@ -88,6 +99,13 @@ export default function HomePage() {
   ] = useState("");
 
   const [
+    latestArticles,
+    setLatestArticles,
+  ] = useState<Article[]>(
+    () => BUILTIN_ARTICLES.slice(0, 3),
+  );
+
+  const [
     mobileMenuOpen,
     setMobileMenuOpen,
   ] = useState(false);
@@ -138,6 +156,10 @@ export default function HomePage() {
         {
           label: siteSettings.nav_jigsaw,
           href: siteSettings.nav_jigsaw_url,
+        },
+        {
+          label: siteSettings.nav_articles,
+          href: siteSettings.nav_articles_url,
         },
         {
           label:
@@ -199,6 +221,14 @@ export default function HomePage() {
     }
 
     loadProducts();
+  }, []);
+
+  useEffect(() => {
+    fetchPublicArticles()
+      .then((data) =>
+        setLatestArticles(data.slice(0, 3)),
+      )
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -836,6 +866,76 @@ export default function HomePage() {
               </span>
             </div>
           </a>
+        </div>
+      </section>
+
+
+      <section
+        id="articles"
+        className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20"
+      >
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold tracking-widest text-blue-400">
+              ARTICLES
+            </p>
+            <h2 className="mt-2 text-4xl font-black">
+              最新文章
+            </h2>
+            <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+              電腦變慢、開不了機、筆電過熱、重灌備份等實用判斷方法，先自己檢查，再決定要不要送修。
+            </p>
+          </div>
+          <a
+            href={siteSettings.nav_articles_url}
+            className="secondary-button"
+          >
+            看全部文章 →
+          </a>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {latestArticles.map((article) => (
+            <a
+              key={article.slug}
+              href={articleHref(article)}
+              className="glass-panel group flex h-full flex-col overflow-hidden rounded-3xl transition duration-200 hover:-translate-y-1 hover:border-blue-400/40"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#07101d]">
+                {article.coverUrl ? (
+                  <Image
+                    src={article.coverUrl}
+                    alt={article.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-sm tracking-[0.3em] text-slate-500">
+                    TITANIUM IT
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col gap-3 p-6">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-full border border-blue-400/40 bg-blue-500/10 px-3 py-1 font-semibold text-blue-300">
+                    {article.category}
+                  </span>
+                  <span className="text-slate-400">
+                    {formatArticleDate(article.publishedAt)}
+                  </span>
+                </div>
+                <h3 className="text-xl font-black leading-snug">
+                  {article.title}
+                </h3>
+                <p className="line-clamp-3 text-sm leading-6 text-slate-400">
+                  {article.excerpt}
+                </p>
+                <span className="mt-auto pt-1 font-bold text-blue-300">
+                  閱讀文章 →
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 

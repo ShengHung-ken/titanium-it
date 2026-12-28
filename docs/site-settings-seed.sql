@@ -15,6 +15,8 @@ insert into public.site_settings (setting_key, value, group_name, label, sort_or
   ('nav_escape_url', '/games/escape', 'navigation', '導覽列 - 線上解謎連結', 80),
   ('nav_jigsaw', '拼圖解謎', 'navigation', '導覽列 - 拼圖解謎', 90),
   ('nav_jigsaw_url', '/games/jigsaw', 'navigation', '導覽列 - 拼圖解謎連結', 100),
+  ('nav_articles', '文章', 'navigation', '導覽列 - 文章', 105),
+  ('nav_articles_url', '/articles/', 'navigation', '導覽列 - 文章連結', 106),
   ('nav_about', '關於我們', 'navigation', '導覽列 - 關於我們', 110),
   ('nav_about_url', '#about', 'navigation', '導覽列 - 關於我們連結', 120),
   ('nav_contact', '聯絡我們', 'navigation', '導覽列 - 聯絡我們', 130),

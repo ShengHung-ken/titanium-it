@@ -282,7 +282,17 @@ function isMultilineSetting(
   );
 }
 
-function getSettingInputType(
+/*
+ * 連結欄位的值不一定是完整網址：
+ * 導覽／按鈕連結預設是 #home、#products 等錨點，
+ * 或 /games/escape、/articles/ 等相對路徑，
+ * SEO 分享圖片是 /logo-titanium.png。
+ * 若用 type="url"，瀏覽器原生驗證會跳「請輸入網址」
+ * 擋下整個表單儲存。改用 type="text"，
+ * 只用 inputMode 提示手機鍵盤，不做格式攔截，
+ * 空值與錨點／相對路徑／完整網址都可存。
+ */
+function getSettingInputMode(
   key: SiteSettingKey,
 ):
   | "text"
@@ -3351,9 +3361,13 @@ Intel Core i5
                             ) : (
                               <input
                                 id={`cms-${setting.key}`}
-                                type={getSettingInputType(
+                                type="text"
+                                inputMode={getSettingInputMode(
                                   setting.key,
                                 )}
+                                autoCapitalize="off"
+                                autoCorrect="off"
+                                spellCheck={false}
                                 value={
                                   value
                                 }

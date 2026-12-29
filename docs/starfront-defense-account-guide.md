@@ -4,7 +4,13 @@
 `https://titaniumit.rweb.site/games/starfront-defense/`，
 基地有「👤 帳號」入口，可遊客登入或 Google 登入，進度自動雲端同步。
 
-你只需要做下面 3 件事（順序照做）：
+你只需要做下面 3 件事（順序照做）。
+
+> **可以先只開遊客登入上線**：第 2 步先只開 Anonymous、Google 之後再補
+> 也可以。遊戲（v0.11.1 起）會自動偵測 Supabase 是否已啟用 Google：
+> 未啟用時帳號面板不會出現 Google 按鈕（不會點到錯誤頁），
+> 之後你在 Supabase 啟用 Google provider，玩家重開帳號面板
+> Google 登入/綁定按鈕會自動出現，**不需重新部署遊戲、不用再推 bundle**。
 
 ## 1. Supabase 建雲端存檔表（約 1 分鐘）
 
@@ -18,7 +24,7 @@
 Supabase 後台 → **Authentication** → **Providers**（或 Sign In / Providers）：
 
 1. **Anonymous sign-ins**（遊客登入）：打開開關 → Save。
-2. **Google**：打開開關。需要 Google 的 Client ID / Secret：
+2. **Google**（可之後再補，見上方說明）：打開開關。需要 Google 的 Client ID / Secret：
    - 到 Google Cloud Console → APIs & Services → Credentials →
      Create Credentials → OAuth client ID → Web application。
    - Authorized redirect URI 填 Supabase 頁面上顯示的那串

@@ -48,7 +48,7 @@ export default function StarfrontGame() {
           STARFRONT DEFENSE 星域防線
         </span>
         <span className="hidden text-slate-400 sm:block">
-          遊客 / Google 登入・雲端存檔
+          帳號登入・雲端存檔
         </span>
       </div>
       {src ? (

@@ -61,6 +61,8 @@ export type SiteSettingKey =
   | "nav_home_url"
   | "nav_products_url"
   | "nav_services_url"
+  | "nav_games"
+  | "nav_games_items"
   | "nav_escape"
   | "nav_escape_url"
   | "nav_jigsaw"
@@ -296,6 +298,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 
   nav_services_url: "#services",
 
+  nav_games: "遊戲專區",
+
+  // 空字串＝尚未在後台自訂，前台用下方三組舊欄位組下拉子項。
+  nav_games_items: "",
+
   nav_escape: "線上解謎",
 
   nav_escape_url: "/games/escape",
@@ -395,12 +402,14 @@ export const SITE_SETTING_DEFINITIONS: SiteSettingDefinition[] = [
   { key: "nav_products_url", groupName: "navigation", label: "導覽列 - 商品專區連結", sortOrder: 40 },
   { key: "nav_services", groupName: "navigation", label: "導覽列 - 服務項目", sortOrder: 50 },
   { key: "nav_services_url", groupName: "navigation", label: "導覽列 - 服務項目連結", sortOrder: 60 },
-  { key: "nav_escape", groupName: "navigation", label: "導覽列 - 線上解謎", sortOrder: 70 },
-  { key: "nav_escape_url", groupName: "navigation", label: "導覽列 - 線上解謎連結", sortOrder: 80 },
-  { key: "nav_jigsaw", groupName: "navigation", label: "導覽列 - 拼圖解謎", sortOrder: 90 },
-  { key: "nav_jigsaw_url", groupName: "navigation", label: "導覽列 - 拼圖解謎連結", sortOrder: 100 },
-  { key: "nav_starfront", groupName: "navigation", label: "導覽列 - 星域防線", sortOrder: 101 },
-  { key: "nav_starfront_url", groupName: "navigation", label: "導覽列 - 星域防線連結", sortOrder: 102 },
+  { key: "nav_games", groupName: "navigation", label: "導覽列 - 遊戲專區（下拉選單）", sortOrder: 65 },
+  { key: "nav_games_items", groupName: "navigation", label: "遊戲專區 - 下拉子項", sortOrder: 66 },
+  { key: "nav_escape", groupName: "navigation", label: "遊戲專區 - 線上解謎", sortOrder: 70 },
+  { key: "nav_escape_url", groupName: "navigation", label: "遊戲專區 - 線上解謎連結", sortOrder: 80 },
+  { key: "nav_jigsaw", groupName: "navigation", label: "遊戲專區 - 拼圖解謎", sortOrder: 90 },
+  { key: "nav_jigsaw_url", groupName: "navigation", label: "遊戲專區 - 拼圖解謎連結", sortOrder: 100 },
+  { key: "nav_starfront", groupName: "navigation", label: "遊戲專區 - 星域防線", sortOrder: 101 },
+  { key: "nav_starfront_url", groupName: "navigation", label: "遊戲專區 - 星域防線連結", sortOrder: 102 },
   { key: "nav_articles", groupName: "navigation", label: "導覽列 - 文章", sortOrder: 105 },
   { key: "nav_articles_url", groupName: "navigation", label: "導覽列 - 文章連結", sortOrder: 106 },
   { key: "nav_about", groupName: "navigation", label: "導覽列 - 關於我們", sortOrder: 110 },
@@ -483,6 +492,82 @@ export const SITE_SETTING_DEFINITIONS: SiteSettingDefinition[] = [
   { key: "seo_area_served", groupName: "seo", label: "SEO 服務地區", sortOrder: 110 },
   { key: "seo_locale", groupName: "seo", label: "SEO 語系", sortOrder: 120 },
 ];
+
+
+export interface NavGameItem {
+  label: string;
+  href: string;
+}
+
+/** 連結只允許 http/https 或站內路徑/錨點，擋 javascript:、data:、// 外站偽裝。 */
+export function isSafeNavHref(href: string): boolean {
+  const value = href.trim();
+  if (!value || value.length > 300 || /[\s\u0000-\u001f]/.test(value)) return false;
+  if (/^https?:\/\//i.test(value)) return true;
+  if (value.startsWith("//")) return false;
+  return value.startsWith("/") || value.startsWith("#");
+}
+
+export function legacyNavGameItems(settings: SiteSettings): NavGameItem[] {
+  return [
+    { label: settings.nav_escape, href: settings.nav_escape_url },
+    { label: settings.nav_jigsaw, href: settings.nav_jigsaw_url },
+    { label: settings.nav_starfront, href: settings.nav_starfront_url },
+  ];
+}
+
+/** 解析後台存的下拉子項 JSON；空值/壞格式/全不合法時退回舊三欄位。 */
+export function parseNavGameItems(settings: SiteSettings): NavGameItem[] {
+  const raw = settings.nav_games_items?.trim();
+  if (raw) {
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const items = parsed
+          .filter(
+            (item): item is NavGameItem =>
+              !!item &&
+              typeof item === "object" &&
+              typeof (item as NavGameItem).label === "string" &&
+              typeof (item as NavGameItem).href === "string",
+          )
+          .map((item) => ({ label: item.label.trim().slice(0, 30), href: item.href.trim() }))
+          .filter((item) => item.label && isSafeNavHref(item.href))
+          .slice(0, 12);
+        if (items.length > 0) return items;
+      }
+    } catch {
+      /* 壞 JSON 退回舊欄位 */
+    }
+  }
+  return legacyNavGameItems(settings).filter(
+    (item) => item.label.trim() && isSafeNavHref(item.href),
+  );
+}
+
+/** 後台儲存前驗證；回傳錯誤訊息，null 表示通過。 */
+export function validateNavGameItemsJson(raw: string): string | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return "遊戲專區子項格式錯誤，請重新編輯。";
+  }
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    return "遊戲專區至少要有一個子項。";
+  }
+  if (parsed.length > 12) return "遊戲專區子項最多 12 個。";
+  for (const [index, item] of parsed.entries()) {
+    const label = (item as NavGameItem)?.label?.trim() ?? "";
+    const href = (item as NavGameItem)?.href?.trim() ?? "";
+    if (!label) return `遊戲專區第 ${index + 1} 個子項名稱不能空白。`;
+    if (label.length > 30) return `遊戲專區第 ${index + 1} 個子項名稱太長（最多 30 字）。`;
+    if (!isSafeNavHref(href)) {
+      return `遊戲專區第 ${index + 1} 個子項連結不合法，只能填站內路徑（/ 開頭）或 http/https 網址。`;
+    }
+  }
+  return null;
+}
 
 export const DEFAULT_SITE_SERVICES: SiteService[] = [
   {

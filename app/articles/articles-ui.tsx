@@ -24,6 +24,7 @@ import {
   ShareToFacebookButton,
 } from "../social-links";
 import { BUILTIN_ARTICLES } from "@/lib/articles";
+import { SiteHeaderNav } from "../site-nav";
 
 export function ArticlesHeader() {
   const [settings, setSettings] = useState<SiteSettings>({
@@ -33,17 +34,6 @@ export function ArticlesHeader() {
     fetchPublicSiteSettings().then(setSettings).catch(() => {});
   }, []);
 
-  const home = (url: string) => (url.startsWith("#") ? `/${url}` : url);
-  const items = [
-    { label: settings.nav_home, href: home(settings.nav_home_url) },
-    { label: settings.nav_products, href: home(settings.nav_products_url) },
-    { label: settings.nav_services, href: home(settings.nav_services_url) },
-    { label: settings.nav_escape, href: settings.nav_escape_url },
-    { label: settings.nav_jigsaw, href: settings.nav_jigsaw_url },
-    { label: settings.nav_starfront, href: settings.nav_starfront_url },
-    { label: settings.nav_articles, href: settings.nav_articles_url },
-    { label: settings.nav_contact, href: home(settings.nav_contact_url) },
-  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050910]/90 backdrop-blur-xl">
@@ -68,37 +58,9 @@ export function ArticlesHeader() {
             </div>
           </div>
         </Link>
-        <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex">
-          {items.map((item) => (
-            <Link
-              key={item.label + item.href}
-              href={item.href}
-              className={`transition hover:text-white ${
-                item.href === settings.nav_articles_url
-                  ? "font-bold text-white"
-                  : ""
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteHeaderNav settings={settings} homePrefix activeHref={settings.nav_articles_url} />
         <div className="flex shrink-0 items-center gap-2">
           <FacebookIconLink href={settings.facebook_page_url} />
-        <nav className="flex items-center gap-2 text-sm lg:hidden">
-          <Link
-            href="/"
-            className="rounded-lg border border-white/15 px-3 py-2 font-semibold text-slate-300"
-          >
-            首頁
-          </Link>
-          <Link
-            href={settings.nav_articles_url}
-            className="rounded-lg border border-blue-400/60 bg-blue-500/15 px-3 py-2 font-semibold text-white"
-          >
-            {settings.nav_articles}
-          </Link>
-        </nav>
         </div>
       </div>
     </header>

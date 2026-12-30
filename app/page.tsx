@@ -21,7 +21,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Wrench,
-  X,
 } from "lucide-react";
 
 import type {
@@ -48,6 +47,8 @@ import {
   FollowFacebookButton,
   FooterSocialLinks,
 } from "./social-links";
+
+import { SiteHeaderNav } from "./site-nav";
 
 import {
   DEFAULT_SITE_SERVICES,
@@ -112,11 +113,6 @@ export default function HomePage() {
   );
 
   const [
-    mobileMenuOpen,
-    setMobileMenuOpen,
-  ] = useState(false);
-
-  const [
     siteSettings,
     setSiteSettings,
   ] = useState<SiteSettings>(
@@ -136,54 +132,6 @@ export default function HomePage() {
         }),
       ),
   );
-
-  const navigationItems =
-    useMemo(
-      () => [
-        {
-          label:
-            siteSettings.nav_home,
-          href: siteSettings.nav_home_url,
-        },
-        {
-          label:
-            siteSettings.nav_products,
-          href: siteSettings.nav_products_url,
-        },
-        {
-          label:
-            siteSettings.nav_services,
-          href: siteSettings.nav_services_url,
-        },
-        {
-          label: siteSettings.nav_escape,
-          href: siteSettings.nav_escape_url,
-        },
-        {
-          label: siteSettings.nav_jigsaw,
-          href: siteSettings.nav_jigsaw_url,
-        },
-        {
-          label: siteSettings.nav_starfront,
-          href: siteSettings.nav_starfront_url,
-        },
-        {
-          label: siteSettings.nav_articles,
-          href: siteSettings.nav_articles_url,
-        },
-        {
-          label:
-            siteSettings.nav_about,
-          href: siteSettings.nav_about_url,
-        },
-        {
-          label:
-            siteSettings.nav_contact,
-          href: siteSettings.nav_contact_url,
-        },
-      ],
-      [siteSettings],
-    );
 
   const aboutFeatures =
     useMemo(
@@ -271,34 +219,6 @@ export default function HomePage() {
     loadSiteContent();
   }, []);
 
-  useEffect(() => {
-    function handleResize() {
-      if (
-        window.innerWidth >=
-        1024
-      ) {
-        setMobileMenuOpen(
-          false,
-        );
-      }
-    }
-
-    window.addEventListener(
-      "resize",
-      handleResize,
-    );
-
-    return () => {
-      window.removeEventListener(
-        "resize",
-        handleResize,
-      );
-    };
-  }, []);
-
-  function closeMobileMenu() {
-    setMobileMenuOpen(false);
-  }
 
   return (
     <main className="min-h-screen">
@@ -307,9 +227,6 @@ export default function HomePage() {
           <Link
             href="/"
             className="flex min-w-0 items-center gap-3"
-            onClick={
-              closeMobileMenu
-            }
           >
             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black/30">
               <Image
@@ -341,97 +258,26 @@ export default function HomePage() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex">
-            {navigationItems.map(
-              (item) => (
-                <a
-                  key={
-                    item.href
-                  }
-                  href={
-                    item.href
-                  }
-                  className="transition hover:text-white"
-                >
-                  {
-                    item.label
-                  }
-                </a>
-              ),
-            )}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <FacebookIconLink
-              href={
-                siteSettings.facebook_page_url
-              }
-            />
-
-          <button
-            type="button"
-            onClick={() =>
-              setMobileMenuOpen(
-                (current) =>
-                  !current,
-              )
-            }
-            aria-label={
-              mobileMenuOpen
-                ? siteSettings.mobile_menu_close_label
-                : siteSettings.mobile_menu_open_label
-            }
-            aria-expanded={
-              mobileMenuOpen
-            }
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition hover:border-blue-400/40 hover:bg-blue-500/10 lg:hidden"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
-          </div>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="border-t border-white/10 bg-[#050910]/98 px-5 pb-5 pt-3 backdrop-blur-xl lg:hidden">
-            <nav className="mx-auto flex max-w-7xl flex-col gap-2">
-              {navigationItems.map(
-                (item) => (
-                  <a
-                    key={
-                      item.href
-                    }
-                    href={
-                      item.href
-                    }
-                    onClick={
-                      closeMobileMenu
-                    }
-                    className="rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-blue-500/20 hover:bg-blue-500/10 hover:text-white"
-                  >
-                    {
-                      item.label
-                    }
-                  </a>
-                ),
-              )}
+          <SiteHeaderNav
+            settings={siteSettings}
+            includeAbout
+            mobileExtra={(closeMobile) => (
               <a
-                href={
-                  siteSettings.facebook_page_url
-                }
+                href={siteSettings.facebook_page_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={closeMobileMenu}
+                onClick={closeMobile}
                 className="rounded-xl border border-[#1877f2]/40 bg-[#1877f2]/10 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:bg-[#1877f2]/20 hover:text-white"
               >
                 Facebook 粉絲專頁
               </a>
-            </nav>
+            )}
+          />
+
+          <div className="flex shrink-0 items-center gap-2">
+            <FacebookIconLink href={siteSettings.facebook_page_url} />
           </div>
-        )}
+        </div>
       </header>
 
       <section

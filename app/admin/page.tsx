@@ -74,6 +74,11 @@ import {
 } from "@/lib/supabase";
 
 import ArticlesAdmin from "./articles-admin";
+import { NavGamesEditor } from "./nav-games-editor";
+import {
+  DEFAULT_SITE_SETTINGS,
+  validateNavGameItemsJson,
+} from "@/lib/site-content";
 
 import type {
   SiteService,
@@ -137,6 +142,17 @@ const INITIAL_SERVICE_FORM: SiteServiceFormState = {
   iconKey: "wrench",
   isEnabled: true,
 };
+
+// 遊戲專區子項用專用編輯器管理，原始 JSON 與舊三組欄位不顯示在通用欄位格。
+const CMS_HIDDEN_KEYS = new Set([
+  "nav_games_items",
+  "nav_escape",
+  "nav_escape_url",
+  "nav_jigsaw",
+  "nav_jigsaw_url",
+  "nav_starfront",
+  "nav_starfront_url",
+]);
 
 const SITE_GROUP_ORDER = [
   "brand",
@@ -632,7 +648,8 @@ export default function AdminPage() {
               .filter(
                 (setting) =>
                   setting.groupName ===
-                  groupName,
+                    groupName &&
+                  !CMS_HIDDEN_KEYS.has(setting.key),
               )
               .sort(
                 (a, b) =>
@@ -1766,6 +1783,18 @@ export default function AdminPage() {
       cmsDirtyCount === 0
     ) {
       return;
+    }
+
+    const navGamesValue = cmsValues["nav_games_items"] ?? "";
+    const navGamesOriginal =
+      cmsSettings.find((setting) => setting.key === "nav_games_items")?.value ?? "";
+    if (navGamesValue !== navGamesOriginal) {
+      const navGamesError = validateNavGameItemsJson(navGamesValue);
+      if (navGamesError) {
+        setPageError(navGamesError);
+        alert(navGamesError);
+        return;
+      }
     }
 
     const changes =
@@ -3398,6 +3427,33 @@ Intel Core i5
                       },
                     )}
                   </div>
+
+                  {group.groupName === "navigation" && (
+                    <NavGamesEditor
+                      key={
+                        cmsSettings.find(
+                          (setting) => setting.key === "nav_games_items",
+                        )?.value ?? "default"
+                      }
+                      value={cmsValues["nav_games_items"] ?? ""}
+                      fallback={[
+                        {
+                          label: cmsValues["nav_escape"] ?? DEFAULT_SITE_SETTINGS.nav_escape,
+                          href: cmsValues["nav_escape_url"] ?? DEFAULT_SITE_SETTINGS.nav_escape_url,
+                        },
+                        {
+                          label: cmsValues["nav_jigsaw"] ?? DEFAULT_SITE_SETTINGS.nav_jigsaw,
+                          href: cmsValues["nav_jigsaw_url"] ?? DEFAULT_SITE_SETTINGS.nav_jigsaw_url,
+                        },
+                        {
+                          label: cmsValues["nav_starfront"] ?? DEFAULT_SITE_SETTINGS.nav_starfront,
+                          href: cmsValues["nav_starfront_url"] ?? DEFAULT_SITE_SETTINGS.nav_starfront_url,
+                        },
+                      ]}
+                      disabled={cmsSaving}
+                      onChange={(json) => handleCmsValueChange("nav_games_items", json)}
+                    />
+                  )}
                 </section>
               ),
             )}

@@ -11,21 +11,7 @@ import {
   type SiteSettings,
 } from "@/lib/site-content";
 import { FacebookIconLink, FooterSocialLinks } from "../social-links";
-
-function navItems(settings: SiteSettings) {
-  const home = (url: string) =>
-    url.startsWith("#") ? `/${url}` : url;
-  return [
-    { label: settings.nav_home, href: home(settings.nav_home_url) },
-    { label: settings.nav_products, href: home(settings.nav_products_url) },
-    { label: settings.nav_services, href: home(settings.nav_services_url) },
-    { label: settings.nav_escape, href: settings.nav_escape_url },
-    { label: settings.nav_jigsaw, href: settings.nav_jigsaw_url },
-    { label: settings.nav_starfront, href: settings.nav_starfront_url },
-    { label: settings.nav_articles, href: settings.nav_articles_url },
-    { label: settings.nav_contact, href: home(settings.nav_contact_url) },
-  ];
-}
+import { SiteHeaderNav } from "../site-nav";
 
 function ThemeCard({ theme }: { theme: GameTheme }) {
   const live = theme.status === "live" && theme.playUrl;
@@ -122,7 +108,6 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
       .then(setSettings)
       .catch(() => {});
   }, []);
-  const items = navItems(settings);
   return (
     <main className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050910]/90 backdrop-blur-xl">
@@ -147,43 +132,13 @@ export default function ThemeWall({ category }: { category: GameCategory }) {
               </div>
             </div>
           </Link>
-          <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`transition hover:text-white ${
-                  item.href === (category.id === "escape" ? settings.nav_escape_url : settings.nav_jigsaw_url) ? "font-bold text-white" : ""
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <SiteHeaderNav
+            settings={settings}
+            homePrefix
+            activeHref={category.id === "escape" ? settings.nav_escape_url : settings.nav_jigsaw_url}
+          />
           <div className="flex shrink-0 items-center gap-2">
             <FacebookIconLink href={settings.facebook_page_url} />
-          <nav className="flex items-center gap-2 text-sm lg:hidden">
-            <Link
-              href={settings.nav_escape_url}
-              className={`rounded-lg border px-3 py-2 font-semibold transition ${
-                category.id === "escape"
-                  ? "border-blue-400/60 bg-blue-500/15 text-white"
-                  : "border-white/15 text-slate-300"
-              }`}
-            >
-              {settings.nav_escape}
-            </Link>
-            <Link
-              href={settings.nav_jigsaw_url}
-              className={`rounded-lg border px-3 py-2 font-semibold transition ${
-                category.id === "jigsaw"
-                  ? "border-blue-400/60 bg-blue-500/15 text-white"
-                  : "border-white/15 text-slate-300"
-              }`}
-            >
-              {settings.nav_jigsaw}
-            </Link>
-          </nav>
           </div>
         </div>
       </header>
